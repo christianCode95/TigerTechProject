@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tiger Tech Code</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Tela de Bloqueio -->
+    <div id="lock-screen">
+        <div class="lock-container">
+            <div class="lock-logo"><img src="img/logoTigre.png" alt="LogoTipo" class="lock-logo-img"> Tiger <span>Tech Code</span></div>
+            <h1 class="lock-title">Área Administrativa</h1>
+            <p class="lock-subtitle">Digite a senha para acessar o sistema</p>
+            
+            <input type="password" id="password-input" class="password-input" placeholder="Digite a senha de acesso" autocomplete="off">
+            <button class="unlock-btn" onclick="checkPassword()">🔓 Desbloquear Sistema</button>
+            
+            <div id="error-message" class="error-message">
+                ❌ Senha incorreta. Tente novamente.
+            </div>
+            
+            <div id="attempts-warning" class="attempts-warning">
+                Tentativas restantes: <span id="attempts-count">3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal (inicialmente oculto) -->
+    <div id="main-content" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">🐯 Tiger <span>Tech Code</span> - Admin</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-info" onclick="loadData()">🔄 Atualizar</button>
+                        <button class="btn btn-success" onclick="exportData()">📥 Exportar Dados</button>
+                        <button class="btn btn-warning" onclick="showSystemInfo()">ℹ️ Info Sistema</button>
+                        <button class="btn btn-danger" onclick="lockScreen()">🔒 Bloquear</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Estatísticas -->
+            <div class="stats-grid" id="stats-container">
+                <div class="loading">📊 Carregando estatísticas...</div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label class="filter-label">📊 Status dos Sites</label>
+                    <select class="filter-select" onchange="filterSites(this.value)">
+                        <option value="todos">Todos os Status</option>
+                        <option value="pendente">⏳ Pendentes</option>
+                        <option value="em_desenvolvimento">🚀 Em Desenvolvimento</option>
+                        <option value="concluido">✅ Concluídos</option>
+                        <option value="entregue">📦 Entregues</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">📈 Quantidade</label>
+                    <select class="filter-select" onchange="changeLimit(this.value)">
+                        <option value="10">Últimos 10</option>
+                        <option value="25">Últimos 25</option>
+                        <option value="50">Últimos 50</option>
+                        <option value="100">Últimos 100</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🎨 Estilo</label>
+                    <select class="filter-select" onchange="filterByStyle(this.value)">
+                        <option value="todos">Todos os Estilos</option>
+                        <option value="1">🎯 Estilo 1 - Moderno</option>
+                        <option value="2">💎 Estilo 2 - Elegante</option>
+                        <option value="3">⚡ Estilo 3 - Profissional</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div class="content-grid">
+                <!-- Sites -->
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h2>📋 Sites Solicitados</h2>
+                        <span class="filter-label" id="sites-count">Carregando...</span>
+                    </div>
+                    <div id="sites-container">
+                        <div class="loading">⏳ Carregando sites...</div>
+                    </div>
+                </div>
+
+                <!-- Logs e Info -->
+                <div>
+                    <div class="card">
+                        <h2>📊 Informações do Sistema</h2>
+                        <div id="system-info">
+                            <div class="site-details">
+                                <p>🟢 <strong>Sistema operacional normalmente</strong></p>
+                                <p>📊 Dados em tempo real</p>
+                                <p>💾 SQLite Database</p>
+                                <p>🚀 Express Server</p>
+                                <p>🔧 Tiger Tech Code v1.0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2>📜 Logs Recentes</h2>
+                        <div id="logs-container">
+                            <div class="loading">📋 Carregando logs...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <title>Crie Seu Site Personalizado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+              <img src="/img/logoTigre.png"  class="logo-img" alt="Logotipo">
+                <div class="logo"> <a href="/admin/index.html">Tiger</a> <span>Tech Code</span></div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="como-funciona">
+            <h1>Crie o Site dos Seus Sonhos em Minutos!</h1>
+            <div class="intro">
+                <p>Nosso processo simplificado permite que você crie um site profissional sem precisar de conhecimentos técnicos. Basta preencher o formulário abaixo com suas preferências e informações, e nossa equipe cuidará de tudo para você!</p>
+                <p>Você pode personalizar o título, conteúdo principal e até escolher entre três estilos exclusivos. Tudo isso com garantia de qualidade e suporte contínuo.</p>
+            </div>
+        </section>
+        
+        <section id="seu-site">
+            <h2>Personalize Seu Site</h2>
+            <p>Preencha os campos abaixo para criar o site perfeito para suas necessidades. Lembre-se de ser claro e objetivo em suas descrições.</p>
+            
+            <form id="site-form" action="processar.php" method="POST">
+                <div class="form-group">
+                    <label for="titulo">Título do Site (máx. 60 caracteres)</label>
+                    <input type="text" id="titulo" name="titulo" maxlength="60" required>
+                    <div class="char-counter"><span id="titulo-counter">0</span>/60</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hero-titulo">Título da Seção Hero (máx. 80 caracteres)</label>
+                    <input type="text" id="hero-titulo" name="hero_titulo" maxlength="80" required>
+                    <div class="char-counter"><span id="hero-titulo-counter">0</span>/80</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hero-texto">Texto da Seção Hero (máx. 250 caracteres)</label>
+                    <textarea id="hero-texto" name="hero_texto" maxlength="250" required></textarea>
+                    <div class="char-counter"><span id="hero-texto-counter">0</span>/250</div>
+                </div>
+                
+                <h3>Cards de Destaque</h3>
+                <p>Adicione informações para até 3 cards que aparecerão em destaque no seu site.</p>
+                
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="form-group">
+                            <label for="card1-titulo">Título do Card 1 (máx. 30 caracteres)</label>
+                            <input type="text" id="card1-titulo" name="card1_titulo" maxlength="30">
+                            <div class="char-counter"><span id="card1-titulo-counter">0</span>/30</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card1-texto">Texto do Card 1 (máx. 120 caracteres)</label>
+                            <textarea id="card1-texto" name="card1_texto" maxlength="120"></textarea>
+                            <div class="char-counter"><span id="card1-texto-counter">0</span>/120</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="form-group">
+                            <label for="card2-titulo">Título do Card 2 (máx. 30 caracteres)</label>
+                            <input type="text" id="card2-titulo" name="card2_titulo" maxlength="30">
+                            <div class="char-counter"><span id="card2-titulo-counter">0</span>/30</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card2-texto">Texto do Card 2 (máx. 120 caracteres)</label>
+                            <textarea id="card2-texto" name="card2_texto" maxlength="120"></textarea>
+                            <div class="char-counter"><span id="card2-texto-counter">0</span>/120</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="form-group">
+                            <label for="card3-titulo">Título do Card 3 (máx. 30 caracteres)</label>
+                            <input type="text" id="card3-titulo" name="card3_titulo" maxlength="30">
+                            <div class="char-counter"><span id="card3-titulo-counter">0</span>/30</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card3-texto">Texto do Card 3 (máx. 120 caracteres)</label>
+                            <textarea id="card3-texto" name="card3_texto" maxlength="120"></textarea>
+                            <div class="char-counter"><span id="card3-texto-counter">0</span>/120</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Escolha o Estilo do Seu Site</h3>
+                <p>Selecione um dos estilos abaixo que melhor se adequa ao propósito do seu site.</p>
+                
+                <div class="styles-container">
+                    <div class="style-option style-1" onclick="selectStyle(1)">
+                        <div class="style-preview">
+                            <h3>Estilo Moderno</h3>
+                            <p>Gradientes e Design Atual</p>
+                        </div>
+                        <h4>Estilo Moderno</h4>
+                        <p>Ideal para empresas inovadoras, startups e portfólios criativos. Utiliza gradientes suaves e tipografia moderna para transmitir uma imagem atual e dinâmica.</p>
+                        <input type="radio" name="estilo" value="1" style="display: none;">
+                    </div>
+                    
+                    <div class="style-option style-2" onclick="selectStyle(2)">
+                        <div class="style-preview">
+                            <h3>Estilo Elegante</h3>
+                            <p>Cores Vibrantes e Sofisticadas</p>
+                        </div>
+                        <h4>Estilo Elegante</h4>
+                        <p>Perfeito para marcas de luxo, boutiques e serviços premium. Combina cores vibrantes com um design sofisticado para criar uma experiência visual impressionante.</p>
+                        <input type="radio" name="estilo" value="2" style="display: none;">
+                    </div>
+                    
+                    <div class="style-option style-3" onclick="selectStyle(3)">
+                        <div class="style-preview">
+                            <h3>Estilo Profissional</h3>
+                            <p>Design Limpo e Confiável</p>
+                        </div>
+                        <h4>Estilo Profissional</h4>
+                        <p>Recomendado para corporações, consultorias e sites institucionais. Oferece um visual limpo, organizado e confiável que transmite seriedade e profissionalismo.</p>
+                        <input type="radio" name="estilo" value="3" style="display: none;">
+                    </div>
+                </div>
+                
+                <h3>Suas Informações</h3>
+                <p>Preencha seus dados para que possamos entrar em contato.</p>
+                
+                <div class="form-group">
+                    <label for="nome">Seu Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Seu E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensagem">Mensagem Adicional (opcional)</label>
+                    <textarea id="mensagem" name="mensagem" placeholder="Alguma observação ou requisito especial?"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-submit">Solicitar Meu Site</button>
+            </form>
+        </section>
+    </main>
+    
+      <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h2>Tiger <span>Tech Code</span></h2>
+                    </div>
+                    <p>Transformando ideias em realidade digital. Criamos soluções web inovadoras que impulsionam
+                        negócios e criam experiências memoráveis para seus clientes.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#creators">Nossa Equipe</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#gallery">Galeria</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#skills">Habilidades</a></li>
+                        <li><a href="#testimonials">Depoimentos</a></li>
+                        <li><a href="#social">Redes Sociais</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Serviços</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Desenvolvimento Web</a></li>
+                        <li><a href="#">E-commerce</a></li>
+                        <li><a href="#">SEO e Marketing</a></li>
+                        <li><a href="#">Design Responsivo</a></li>
+                        <li><a href="#">Manutenção e Suporte</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscreva-se para receber nossas novidades e dicas exclusivas sobre desenvolvimento web e
+                        marketing digital.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="email-input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="email-input" placeholder="Seu melhor e-mail" required>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <button type="submit" class="newsletter-btn">
+                            <span>Inscrever</span>
+                        </button>
+                        <div class="newsletter-success" id="newsletterSuccess">
+                            <i class="fas fa-check-circle"></i> Obrigado por se inscrever!
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Tiger Tech Code. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
